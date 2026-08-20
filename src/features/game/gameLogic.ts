@@ -1,4 +1,7 @@
-import type { Board } from "./types";
+import {
+  EMPTY_BOARD,
+  type Board,
+} from "./types";
 
 export function addRandomTile(board: Board): Board {
   const emptyCells: [number, number][] = [];
@@ -16,8 +19,21 @@ export function addRandomTile(board: Board): Board {
   }
 
   const randomIndex = Math.floor(Math.random() * emptyCells.length);
+
   const [row, col] = emptyCells[randomIndex];
+
   const newBoard = board.map((row) => [...row]);
+
   newBoard[row][col] = Math.random() < 0.9 ? 2 : 4;
+
   return newBoard;
+}
+
+export function createInitialBoard(): Board {
+  let board = EMPTY_BOARD.map((row) => [...row]);
+
+  board = addRandomTile(board);
+  board = addRandomTile(board);
+
+  return board;
 }

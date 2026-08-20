@@ -1,11 +1,15 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { initialGameState } from "./types";
+import { createInitialBoard } from "./gameLogic";
 
 const gameSlice = createSlice({
     name: "game",
     initialState: initialGameState,
     reducers: {
-        newGame: () => initialGameState
+        newGame: () => ({
+            ...initialGameState,
+            board: createInitialBoard(),
+        })
     }
 });
 
