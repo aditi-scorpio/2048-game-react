@@ -26,7 +26,6 @@
 
 .game p {
   margin: 18px 0 28px;
-
   font-size: 18px;
   color: #716c66;
 }
@@ -53,4 +52,38 @@
   color: #55514c;
   font-size: 42px;
   font-weight: 700;
+}
+
+.header {
+  width: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.score {
+  min-width: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 16px;
+  background: #b9a999;
+  border-radius: 8px;
+  color: #ffffff;
+}
+
+.scores {
+  display: flex;
+  gap: 8px;
+}
+
+.score span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.score strong {
+  margin-top: 2px;
+  font-size: 24px;
 }

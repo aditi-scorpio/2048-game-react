@@ -31,12 +31,15 @@ export function createInitialBoard(): Board {
   return board;
 }
 
-export function moveRow(row: number[]) : number[] {
+export function moveRow(row: number[]) : { row: number[]; score: number } {
   const tiles = row.filter((value) => value !=0);
   const merged: number[] = [];
+  let score = 0;
   for(let i=0; i<tiles.length; i++){
     if(tiles[i] === tiles[i+1]){
-      merged.push(tiles[i]*2);
+      const mergedValue = tiles[i] * 2
+      merged.push(mergedValue);
+      score += mergedValue;
       i++;
     }
     else {
@@ -46,31 +49,54 @@ export function moveRow(row: number[]) : number[] {
   while(merged.length < 4){
     merged.push(0);
   }
-  return merged;
+  return { row: merged, score };
 }
 
-export function moveRowRight(row: number[]) : number[]{
-  return moveRow([...row].reverse()).reverse();
+export function moveRowRight(row: number[]) : { row: number[]; score: number }{
+  const result = moveRow([...row].reverse());
+  return {
+    row: result.row.reverse(),
+    score: result.score,
+  };
 }
 
 export function moveBoard(
-  board: Board, direction: "left" | "right" | "up" | "down"
-) : Board {
-  
+  board: Board,
+  direction: "left" | "right" | "up" | "down"
+): { board: Board; score: number } {
   const newBoard = board.map((row) => [...row]);
-  if(direction == "left" || direction == "right") {
-    return newBoard.map((row) => direction == "left" ? moveRow(row) : moveRowRight(row));
+  let score = 0;
+  if (direction === "left" || direction === "right") {
+    for (let row = 0; row < 4; row++) {
+      const result =
+        direction === "left"
+          ? moveRow(newBoard[row])
+          : moveRowRight(newBoard[row]);
+
+      newBoard[row] = result.row;
+      score += result.score;
+    }
+    return {
+      board: newBoard,
+      score,
+    };
   }
 
-  for(let col=0; col<4; col++){
+  for (let col = 0; col < 4; col++) {
     const column = newBoard.map((row) => row[col]);
-    const movedColumn = direction == "up" ? moveRow(column) : moveRowRight(column);
-
-    for(let row=0; row<4; row++){
-      newBoard[row][col] = movedColumn[row];
+    const result =
+      direction === "up"
+        ? moveRow(column)
+        : moveRowRight(column);
+    score += result.score;
+    for (let row = 0; row < 4; row++) {
+      newBoard[row][col] = result.row[row];
     }
   }
-  return newBoard;
+  return {
+    board: newBoard,
+    score,
+  };
 }
 
 export function boardEquals(boardA: Board, boardB: Board) : boolean {
@@ -84,10 +110,16 @@ export function boardEquals(boardA: Board, boardB: Board) : boolean {
 export function makeMove(
   board: Board,
   direction: "left" | "right" | "up" | "down"
-): Board {
-  const movedBoard = moveBoard(board, direction);
-  if(boardEquals(board, movedBoard)){
-    return board;
+): { board: Board; score: number } {
+  const result = moveBoard(board, direction);
+  if (boardEquals(board, result.board)) {
+    return {
+      board,
+      score: 0,
+    };
   }
-  return addRandomTile(movedBoard);
+  return {
+    board: addRandomTile(result.board),
+    score: result.score,
+  };
 }

@@ -7,23 +7,43 @@ const gameSlice = createSlice({
     name: "game",
     initialState: initialGameState,
     reducers: {
-        newGame: () => ({
+        newGame: (state) => ({
             ...initialGameState,
             board: createInitialBoard(),
+            bestScore: state.bestScore,
         }),
         moveLeft: (state) => {
-            state.board = makeMove(state.board, "left");
+            const result = makeMove(state.board, "left");
+            state.board = result.board;
+            state.score += result.score;
+            if (state.score > state.bestScore) {
+                state.bestScore = state.score;
+            }
         },
         moveRight: (state) => {
-            state.board = makeMove(state.board, "right");
+            const result = makeMove(state.board, "right");
+            state.board = result.board;
+            state.score += result.score;
+            if (state.score > state.bestScore) {
+                state.bestScore = state.score;
+            }
         },
         moveUp: (state) => {
-            state.board = makeMove(state.board, "up");
+            const result = makeMove(state.board, "up");
+            state.board = result.board;
+            state.score += result.score;
+            if (state.score > state.bestScore) {
+                state.bestScore = state.score;
+            }
         },
         moveDown: (state) => {
-            state.board = makeMove(state.board, "down");
-        }
-
+            const result = makeMove(state.board, "down");
+            state.board = result.board;
+            state.score += result.score;
+            if (state.score > state.bestScore) {
+                state.bestScore = state.score;
+            }
+        },
     }
 });
 
