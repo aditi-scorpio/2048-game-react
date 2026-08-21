@@ -13,6 +13,19 @@ This project is being developed as a focused learning project to explore React a
 - Vite
 - CSS
 
+## Current Features
+
+- 4×4 game board
+- Random initial tile generation
+- Tile movement in all four directions
+- Tile merging
+- Random tile generation after valid moves
+- Keyboard controls using arrow keys
+- Score calculation
+- Best score tracking
+- New Game functionality
+- Redux-based game state management
+
 ## Getting Started
 
 ### Prerequisites
