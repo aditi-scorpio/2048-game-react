@@ -55,6 +55,10 @@ function App() {
     </div>
     <p>Join the numbers and get to 2048!</p>
     <Board />
+    <button
+      className="new-game-button"
+      onClick={() => dispatch(newGame())}
+    >New Game</button>
   </main>
   )
 }

@@ -87,3 +87,24 @@
   margin-top: 2px;
   font-size: 24px;
 }
+
+.new-game-button {
+  margin-top: 20px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  background: #6b625b;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.new-game-button:hover {
+  transform: translateY(-1px);
+}
+
+.new-game-button:active {
+  transform: translateY(0);
+}
