@@ -20,12 +20,12 @@ const gameSlice = createSlice({
         moveUp: (state) => {
             state.board = makeMove(state.board, "up");
         },
-        moveBottom: (state) => {
+        moveDown: (state) => {
             state.board = makeMove(state.board, "down");
         }
 
     }
 });
 
-export const { newGame, moveLeft, moveRight, moveBottom, moveUp } = gameSlice.actions;
+export const { newGame, moveLeft, moveRight, moveDown, moveUp } = gameSlice.actions;
 export default gameSlice.reducer;
