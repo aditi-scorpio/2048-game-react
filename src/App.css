@@ -43,17 +43,6 @@
   border-radius: 10px;
 }
 
-.cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #ddd4c8;
-  border-radius: 7px;
-  color: #55514c;
-  font-size: 42px;
-  font-weight: 700;
-}
-
 .header {
   width: 420px;
   display: flex;
@@ -145,4 +134,120 @@
   font-size: 20px;
   font-weight: 700;
   color: #6b625b;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ddd4c8;
+  border-radius: 7px;
+  color: #55514c;
+  font-size: 42px;
+  font-weight: 700;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.tile-2 {
+  background: #eee4da;
+}
+
+.tile-4 {
+  background: #ede0c8;
+}
+
+.tile-8 {
+  background: #f2b179;
+  color: #ffffff;
+}
+
+.tile-16 {
+  background: #f59563;
+  color: #ffffff;
+}
+
+.tile-32 {
+  background: #f67c5f;
+  color: #ffffff;
+}
+
+.tile-64 {
+  background: #f65e3b;
+  color: #ffffff;
+}
+
+.tile-128 {
+  background: #edcf72;
+  color: #ffffff;
+  font-size: 36px;
+}
+
+.tile-256 {
+  background: #edcc61;
+  color: #ffffff;
+  font-size: 36px;
+}
+
+.tile-512 {
+  background: #edc850;
+  color: #ffffff;
+  font-size: 36px;
+}
+
+.tile-1024 {
+  background: #edc53f;
+  color: #ffffff;
+  font-size: 32px;
+}
+
+.tile-2048 {
+  background: #edc22e;
+  color: #ffffff;
+  font-size: 32px;
+}
+
+.cell:not(:empty) {
+  animation: tile-pop 0.15s ease-out;
+}
+
+@keyframes tile-pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.game-overlay {
+  animation: overlay-fade 0.2s ease-out;
+}
+
+.game-overlay-content {
+  animation: overlay-scale 0.2s ease-out;
+}
+
+@keyframes overlay-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlay-scale {
+  from {
+    transform: scale(0.95);
+  }
+
+  to {
+    transform: scale(1);
+  }
 }

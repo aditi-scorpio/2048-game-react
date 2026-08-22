@@ -8,11 +8,9 @@ function Board() {
     <div className="board">
       {board.flatMap((row: any, rowIndex: any) =>
         row.map((value: any, colIndex: any) => (
-          <div
-            className="cell"
-            key={`${rowIndex}-${colIndex}`}
-          >
-            {value !== 0 ? value : ""}
+          <div className={`cell ${value ? `tile-${value}` : ""}`} 
+            key={`${rowIndex}-${colIndex}`}>
+            {value !== 0 && value}
           </div>
         ))
       )}
