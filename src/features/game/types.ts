@@ -21,7 +21,7 @@ export const EMPTY_BOARD = [
 export const initialGameState: GameState = {
     board: EMPTY_BOARD,
     score: 0,
-    bestScore: 0,
+    bestScore: Number(localStorage.getItem("2048-best-score")) || 0,
     status: 'playing',
     previousBoard: null,
     previousScore: 0
