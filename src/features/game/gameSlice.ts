@@ -39,6 +39,7 @@ const updateGameState = (
 
   if (state.score > state.bestScore) {
     state.bestScore = state.score;
+    localStorage.setItem("2048-best-score", String(state.bestScore));
   }
 
   if (hasWon(state.board)) {

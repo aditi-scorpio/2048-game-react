@@ -2,8 +2,6 @@
 
 A modern implementation of the classic **2048 puzzle game**, built with React, TypeScript, and Redux Toolkit.
 
-This project is being developed as a focused learning project to explore React application architecture, Redux state management, game logic, and responsive UI.
-
 ## Tech Stack
 
 - React
@@ -13,17 +11,22 @@ This project is being developed as a focused learning project to explore React a
 - Vite
 - CSS
 
-## Current Features
+## Features
 
 - 4×4 game board
-- Random initial tile generation
+- Random tile generation
 - Tile movement in all four directions
 - Tile merging
-- Random tile generation after valid moves
-- Keyboard controls using arrow keys
 - Score calculation
 - Best score tracking
+- Best score persistence using `localStorage`
+- Win detection at 2048
+- Game-over detection
 - New Game functionality
+- Keyboard controls
+- Tile-specific styling
+- Tile pop animations
+- Win/Game Over overlay
 - Redux-based game state management
 
 ## Getting Started
@@ -67,3 +70,13 @@ npm run build
 ```bash
 npm run preview
 ```
+
+## How to Play
+
+Use the arrow keys to move the tiles.
+
+Combine tiles with the same number to create higher-value tiles.
+
+Reach **2048** to win the game.
+
+If no valid moves remain, the game is over.
