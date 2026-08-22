@@ -1,7 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { initialGameState } from "./types";
-import { createInitialBoard } from "./gameLogic";
-import { makeMove } from "./gameLogic";
+import { initialGameState, type GameState } from "./types";
+import { createInitialBoard, makeMove, canMove, hasWon } from "./gameLogic";
 
 const gameSlice = createSlice({
     name: "game",
@@ -13,39 +12,41 @@ const gameSlice = createSlice({
             bestScore: state.bestScore,
         }),
         moveLeft: (state) => {
-            const result = makeMove(state.board, "left");
-            state.board = result.board;
-            state.score += result.score;
-            if (state.score > state.bestScore) {
-                state.bestScore = state.score;
-            }
+            updateGameState(state, "left");
         },
         moveRight: (state) => {
-            const result = makeMove(state.board, "right");
-            state.board = result.board;
-            state.score += result.score;
-            if (state.score > state.bestScore) {
-                state.bestScore = state.score;
-            }
+            updateGameState(state, "right");
         },
         moveUp: (state) => {
-            const result = makeMove(state.board, "up");
-            state.board = result.board;
-            state.score += result.score;
-            if (state.score > state.bestScore) {
-                state.bestScore = state.score;
-            }
+            updateGameState(state, "up");
         },
         moveDown: (state) => {
-            const result = makeMove(state.board, "down");
-            state.board = result.board;
-            state.score += result.score;
-            if (state.score > state.bestScore) {
-                state.bestScore = state.score;
-            }
+            updateGameState(state, "down");
         },
     }
 });
+
+const updateGameState = (
+  state: GameState,
+  direction: "left" | "right" | "up" | "down"
+) => {
+  
+  if (state.status !== "playing") return;
+
+  const result = makeMove(state.board, direction);
+  state.board = result.board;
+  state.score += result.score;
+
+  if (state.score > state.bestScore) {
+    state.bestScore = state.score;
+  }
+
+  if (hasWon(state.board)) {
+    state.status = "won";
+  } else if (!canMove(state.board)) {
+    state.status = "gameOver";
+  }
+};
 
 export const { newGame, moveLeft, moveRight, moveDown, moveUp } = gameSlice.actions;
 export default gameSlice.reducer;

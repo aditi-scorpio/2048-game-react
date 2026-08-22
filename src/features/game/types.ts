@@ -1,6 +1,6 @@
 export type Tile = number;
 export type Board = Tile[][];
-export type GameStatus = "won" | "playing" | "game over";
+export type GameStatus = "won" | "playing" | "gameOver";
 
 export type GameState = {
     board: Board;

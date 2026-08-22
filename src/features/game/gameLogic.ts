@@ -123,3 +123,30 @@ export function makeMove(
     score: result.score,
   };
 }
+
+export function hasWon(board: Board) : boolean {
+  return board.some((row) => row.some((value) => value === 2048));
+}
+
+export function canMove(board: Board): boolean {
+   for (let row = 0; row < 4; row++) {
+    for (let col = 0; col < 4; col++) {
+      if (board[row][col] === 0) {
+        return true;
+      }
+      if (
+        col < 3 &&
+        board[row][col] === board[row][col + 1]
+      ) {
+        return true;
+      }
+      if (
+        row < 3 &&
+        board[row][col] === board[row + 1][col]
+      ) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
