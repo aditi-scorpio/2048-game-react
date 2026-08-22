@@ -108,3 +108,41 @@
 .new-game-button:active {
   transform: translateY(0);
 }
+
+.game-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(250, 248, 241, 0.75);
+  z-index: 10;
+}
+
+.game-overlay-content {
+  width: 340px;
+  padding: 32px;
+  text-align: center;
+  background: #faf8f1;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.game-overlay-content h2 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 800;
+  color: #45423f;
+}
+
+.game-overlay-content p {
+  margin: 12px 0 20px;
+  font-size: 16px;
+}
+
+.overlay-score {
+  margin-bottom: 24px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #6b625b;
+}

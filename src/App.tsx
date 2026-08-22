@@ -4,12 +4,14 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "./app/store";
 import { newGame, moveLeft, moveRight, moveUp, moveDown } from "./features/game/gameSlice";
+import GameOverlay from "./features/game/gameOverlay";
 
 function App() {
 
   const dispatch = useDispatch<AppDispatch>();
   const score = useSelector((state: RootState) => state.game.score);
   const bestScore = useSelector((state: RootState) => state.game.bestScore);
+  const status = useSelector((state: RootState) => state.game.status);
 
   useEffect(() => {
   dispatch(newGame());
@@ -55,10 +57,10 @@ function App() {
     </div>
     <p>Join the numbers and get to 2048!</p>
     <Board />
-    <button
-      className="new-game-button"
-      onClick={() => dispatch(newGame())}
-    >New Game</button>
+    <button className="new-game-button" onClick={() => dispatch(newGame())}>New Game</button>
+    { status !== "playing" && (
+      <GameOverlay status={status} score={score}/>
+    )}
   </main>
   )
 }
